@@ -32,7 +32,7 @@ class MainActivity : Activity() {
 
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
-        tts = TextToSpeech(this) { tts.language = Locale("ru") }
+        tts = TextToSpeech(this) { tts.setLanguage(Locale("ru")) }
         Groq.model = prefs.getString("model", Groq.model) ?: Groq.model
 
         val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(48, 96, 48, 48) }
